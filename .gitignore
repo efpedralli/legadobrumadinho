@@ -1,0 +1,33 @@
+# Node.js dependencies
+node_modules/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Environment files
+.env
+.env.deploy
+.env.db
+
+# System files
+.DS_Store
+
+# IDE files
+.vscode/
+.idea/
+
+# Build files
+dist/
+build/
+EOL
+
+# Temporary files
+backups/
+backup.sql
+db-diffs/
+wp-content/uploads/
+wp-content/plugins/
+wp-content/backuply/
+wp-content/languages/
