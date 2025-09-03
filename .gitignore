@@ -31,3 +31,21 @@ wp-content/uploads/
 wp-content/plugins/
 wp-content/backuply/
 wp-content/languages/
+wp-content/wphb-cache/
+wp-content/wphb-logs/
+wp-content/wflogs/
+wp-content/upgrade/
+wp-content/smush-webp/
+wp-content/themes/twentytwenty
+wp-content/themes/twentytwentyone/
+wp-content/themes/twentytwentytwo/
+wp-content/themes/twentytwentythree/
+wp-content/themes/twentytwentyfour/
+wp-content/themes/twentytwentyfive/
+wp-content/upgrade-temp-backup/
+
+
+#local inits
+dev.sh
+docker-compose.yml
+pull-from-prod.sh
