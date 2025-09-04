@@ -1,0 +1,54 @@
+name: Deploy WP (apenas tema DupliqueSP)
+
+on:
+  push:
+    branches: [ "main" ]
+    paths: [ "wp-content/themes/DupliqueSP/**" ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar rsync e sshpass
+        run: sudo apt-get update && sudo apt-get install -y rsync sshpass
+
+      - name: Preparar pasta do tema no servidor
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          password: ${{ secrets.SSH_PASS }}
+          script: |
+            mkdir -p "${{ secrets.TARGET }}/wp-content/themes/DupliqueSP"
+
+      - name: Deploy tema DupliqueSP
+        env:
+          SSHPASS: ${{ secrets.SSH_PASS }}
+        run: |
+          set -euo pipefail
+          SRC="./wp-content/themes/DupliqueSP/"
+          DST="${{ secrets.TARGET }}/wp-content/themes/DupliqueSP/"
+          if [ -d "$SRC" ]; then
+            sshpass -e rsync -avz --delete \
+              -e "ssh -o StrictHostKeyChecking=no" \
+              "$SRC" "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:$DST"
+          else
+            echo "Tema DupliqueSP não encontrado em $SRC; pulando..."
+          fi
+
+      - name: Pós-deploy (perms + cache)
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          password: ${{ secrets.SSH_PASS }}
+          script: |
+            SITE="${{ secrets.SITE_PATH }}"
+            find "$SITE/wp-content/themes/DupliqueSP" -type d -exec chmod 755 {} \; || true
+            find "$SITE/wp-content/themes/DupliqueSP" -type f -exec chmod 644 {} \; || true
+            if command -v wp >/dev/null 2>&1; then
+              wp --path="$SITE" --skip-plugins --skip-themes cache flush || true
+            fi
