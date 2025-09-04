@@ -1,29 +1,31 @@
 <?php /* Template Name: Quem Somos*/ ?>
 <?php get_header(); ?>
-<div class="section banner-quem-somos">
-	<p class="OS-60-7-0 tt-banner-quem-somos">SOBRE O LEGADO</p>
+<div 
+class="section banner-quem-somos" 
+style="background-image: url(<?php the_field('banner_imagem');?>)">
+	<p class="OS-60-7-0 tt-banner-quem-somos"><?php the_field('banner_texto');?></p>
 </div>
 <div class="section dados">
 	<div class="content dados-content">
 		<div class="box-dados">
-			<p class="OS-60-7-4">446.881</p>
-			<p class="OS-25-0-7">acidentes de trabalho foram registrados o Brasil em 2020</p>
+			<p class="OS-60-7-4"><?php the_field('numero_1');?></p>
+			<p class="OS-25-0-7"><?php the_field('texto_1');?></p>
 		</div>
 		<div class="box-dados">
-			<p class="OS-60-7-4">1.866</p>
-			<p class="OS-25-0-7">trabalhadores morreram no mesmo período</p>
+			<p class="OS-60-7-4"><?php the_field('numero_2');?></p>
+			<p class="OS-25-0-7"><?php the_field('texto_2');?></p>
 		</div>
 		<div class="box-dados">
-			<p class="OS-60-7-4">8</p>
-			<p class="OS-25-0-7">mortes para cada 100 mil empregados</p>
+			<p class="OS-60-7-4"><?php the_field('numero_3');?></p>
+			<p class="OS-25-0-7"><?php the_field('');?></p>
 		</div>
 		<div class="box-dados">
-			<p class="OS-60-7-4">148.103</p>
-			<p class="OS-25-0-7">casos em São Paulo, estado líder em acidentes de trabalho </p>
+			<p class="OS-60-7-4"><?php the_field('numero_4');?></p>
+			<p class="OS-25-0-7"><?php the_field('');?> </p>
 		</div>
 		<div class="box-dados">
-			<p class="OS-60-7-4">46.901</p>
-			<p class="OS-25-0-7">acidentes foram em Minas Gerais, que ocupa a 2ª posição no país</p>
+			<p class="OS-60-7-4"><?php the_field('numero_5');?></p>
+			<p class="OS-25-0-7"><?php the_field('texto_5');?></p>
 		</div>
 	</div>
 	
@@ -31,7 +33,10 @@
 </div>
 
 <div class="section quem-somos-indiv">
-	<div class="content quem-somos grid-2-qs">
+	<div class="content quem-somos">
+		<?php the_content();?> 
+	</div>
+	<!-- <div class="content quem-somos grid-2-qs">
 		<div class="txt-quem-somos-box">
 			<img class="img-brumadinho-quem-somos" src="/onejutu/imagens/quem-somos1.jpg" alt="">
 			<img class="img-brumadinho-quem-somos" src="/onejutu/imagens/quem-somos-2.jpg" alt="">
@@ -45,33 +50,33 @@
 
 			<p class="OS-25-1-4 txt-justificado">A AVABRUM (Associação dos Familiares de Vítimas e Atingidos pelo Rompimento da Barragem Mina Córrego do Feijão) idealizou o Projeto Legado de Brumadinho com o objetivo de realizar ações sociais alinhadas às causas em prol de justiça, não repetição, encontro de todas as vítimas, memória e luta por direitos. <br><br>
 
-O projeto surgiu da necessidade de reunir aprendizados nascidos da dor pela perda de 272 vidas, vítimas do rompimento da Barragem Mina Córrego Feijão, de propriedade da empresa Vale, em Brumadinho, no dia 25 de janeiro de 2019.<br><br>
+				O projeto surgiu da necessidade de reunir aprendizados nascidos da dor pela perda de 272 vidas, vítimas do rompimento da Barragem Mina Córrego Feijão, de propriedade da empresa Vale, em Brumadinho, no dia 25 de janeiro de 2019.<br><br>
 
-O que aconteceu, de forma brutal e devastadora, poderia ter sido evitado. Legado de Brumadinho ressignifica esta história tendo como protagonistas os familiares de vítimas e atingidos – somente a partir deles é que é possível construir um legado imaterial onde a memória não deixará esquecer as lições que a história ensinou. Memória, portanto, para que não se repitam procedimentos de negligência, omissão deliberada, ou ausência do dever de agir em prol da segurança e proteção da vida humana.<br><br>
+				O que aconteceu, de forma brutal e devastadora, poderia ter sido evitado. Legado de Brumadinho ressignifica esta história tendo como protagonistas os familiares de vítimas e atingidos – somente a partir deles é que é possível construir um legado imaterial onde a memória não deixará esquecer as lições que a história ensinou. Memória, portanto, para que não se repitam procedimentos de negligência, omissão deliberada, ou ausência do dever de agir em prol da segurança e proteção da vida humana.<br><br>
 
-Para construir esta rede de solidariedade, indignação e esperança, a AVABRUM, em conjunto com parceiros dedicados a causas sociais, concebeu um programa que reúne atividades de caráter educativo, cultural, desenvolvimento local, além de forte ênfase em comunicação pública e comunitária. <br><br>
+				Para construir esta rede de solidariedade, indignação e esperança, a AVABRUM, em conjunto com parceiros dedicados a causas sociais, concebeu um programa que reúne atividades de caráter educativo, cultural, desenvolvimento local, além de forte ênfase em comunicação pública e comunitária. <br><br>
 
-Assim, em fevereiro de 2022, o Legado de Brumadinho ganhou vida com ações de suporte para a luta geral por justiça e direitos, ressignificar a tragédia e manter na memória coletiva os fatos e, principalmente, as lições a serem aprendidas. <br><br>
+				Assim, em fevereiro de 2022, o Legado de Brumadinho ganhou vida com ações de suporte para a luta geral por justiça e direitos, ressignificar a tragédia e manter na memória coletiva os fatos e, principalmente, as lições a serem aprendidas. <br><br>
 
-Três eixos norteiam o Projeto: <br>
+				Três eixos norteiam o Projeto: <br>
 
-<span style="font-weight: 900">O primeiro legado</span> é o da proteção da vida: falar de segurança do trabalho com respeito à vida, para que tragédias evitáveis como a ocorrida em Brumadinho nunca mais aconteçam em nosso país. Por isso, o projeto constrói uma ampla campanha de mobilização da sociedade com o tema “amanhã pode ser tarde”. <br><br>
+				<span style="font-weight: 900">O primeiro legado</span> é o da proteção da vida: falar de segurança do trabalho com respeito à vida, para que tragédias evitáveis como a ocorrida em Brumadinho nunca mais aconteçam em nosso país. Por isso, o projeto constrói uma ampla campanha de mobilização da sociedade com o tema “amanhã pode ser tarde”. <br><br>
 
-<span style="font-weight: 900">O segundo legado </span>é o da luta cotidiana pela justiça, com seminários, debates, palestras e publicações que possam mobilizar a sociedade para compreender o poder pedagógico da Justiça. O braço da Justiça abraça os que sofrem e pune aqueles que cometeram mal feitos.
-<br><br>
+				<span style="font-weight: 900">O segundo legado </span>é o da luta cotidiana pela justiça, com seminários, debates, palestras e publicações que possam mobilizar a sociedade para compreender o poder pedagógico da Justiça. O braço da Justiça abraça os que sofrem e pune aqueles que cometeram mal feitos.
+				<br><br>
 
-<span style="font-weight: 900">O terceiro legado </span>é o de ressignificar a tragédia-crime por meio da cultura e da arte. Criar momentos de diálogo, construção de conhecimentos e de ressignificação da vida a partir da arte e da cultura <br><br>
+				<span style="font-weight: 900">O terceiro legado </span>é o de ressignificar a tragédia-crime por meio da cultura e da arte. Criar momentos de diálogo, construção de conhecimentos e de ressignificação da vida a partir da arte e da cultura <br><br>
 
-Com eventos e publicações, o projeto beneficia, de forma totalmente gratuita, direta e indiretamente, a população local, comunidades próximas atingidas e municípios mineradores, assegurando um legado imaterial de conscientização e de alerta permanente para que a vida seja prioridade nas atividades ligadas ao extrativismo mineral.<br><br>
+				Com eventos e publicações, o projeto beneficia, de forma totalmente gratuita, direta e indiretamente, a população local, comunidades próximas atingidas e municípios mineradores, assegurando um legado imaterial de conscientização e de alerta permanente para que a vida seja prioridade nas atividades ligadas ao extrativismo mineral.<br><br>
 
-Irmanado a causas sociais comuns - Mariana, Maceió, Santa Maria/Boate Kiss, Flamengo/Ninho do Urubu - o Legado de Brumadinho tem um olhar, hoje, voltado para o amanhã: para que nunca mais aconteça. <br><br>
+				Irmanado a causas sociais comuns - Mariana, Maceió, Santa Maria/Boate Kiss, Flamengo/Ninho do Urubu - o Legado de Brumadinho tem um olhar, hoje, voltado para o amanhã: para que nunca mais aconteça. <br><br>
 
-E o mais importante: inserido na luta por justiça, memória e encontro das 2 pessoas ainda soterradas, é um projeto que honra integralmente as 272 vítimas do rompimento da Barragem Mina Córrego Feijão. <br><br>
+				E o mais importante: inserido na luta por justiça, memória e encontro das 2 pessoas ainda soterradas, é um projeto que honra integralmente as 272 vítimas do rompimento da Barragem Mina Córrego Feijão. <br><br>
 
-Como um movimento pelo sagrado respeito à vida, o Legado de Brumadinho é um convite para a união de todos em torno da necessidade de transformar o risco em políticas públicas eficazes, a negligência em responsabilidade, a dor em ação coletiva e a memória em compromisso permanente com a preservação da vida e do meio ambiente – na esperança de que “tragédias-crimes” como esta jamais se repitam.
-</p>
+				Como um movimento pelo sagrado respeito à vida, o Legado de Brumadinho é um convite para a união de todos em torno da necessidade de transformar o risco em políticas públicas eficazes, a negligência em responsabilidade, a dor em ação coletiva e a memória em compromisso permanente com a preservação da vida e do meio ambiente – na esperança de que “tragédias-crimes” como esta jamais se repitam.
+				</p>
 		</div>
-	</div>
+	</div> -->
 
 </div>
 <div class="section grid-imagens">

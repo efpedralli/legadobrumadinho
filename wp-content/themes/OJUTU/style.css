@@ -104,7 +104,15 @@ html{scroll-behavior: smooth}
 }
 .servicos-titulo{
 	text-align: center;
-	padding: calc(var(--v)*212px) 0 calc(var(--v)*70px) 0;
+	padding: calc(var(--v)*212px) 0 calc(var(--v)*20px) 0;
+}
+.servicos-descricao{
+	margin-bottom: calc(var(--v)*80px);
+	text-align: center; 
+	color:white
+}
+.hidden-fields-container{
+	display: none;
 }
 .box-servicos{
 	border: solid calc(var(--v)*8px) var(--verm);

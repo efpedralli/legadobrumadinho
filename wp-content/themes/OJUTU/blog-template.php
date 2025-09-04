@@ -4,9 +4,9 @@
 <div class="section banner-blog"></div>
 <div class="section intro-blog">
 	<div class="content intro-blog-content">
-		<h1 class="tt-index OS-60-7-3">BLOG</h1>
+		<h1 class="tt-index OS-60-7-3"><?php the_title();?></h1>
 		<div class="">
-			<div class="OS-25-1-4 excpt-index"><?php echo get_the_content();?></div>
+			<div class="OS-25-1-4 excpt-index"><?php echo get_field('subtitulo');?></div>
 		</div>
 	</div>
 </div>

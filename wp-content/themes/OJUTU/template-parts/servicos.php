@@ -1,20 +1,10 @@
-<div class="section servicos" id="<?php the_field('item_3', 'option'); ?>">
+
+<div class="section servicos" id="<?php the_field('item_5', 7); ?>">
 	<div class="content servicos-content">
 		<p class="servicos-titulo OS-60-7-0">
-			<?php 
-			$traducao = get_field('traducao', get_the_ID());
-			if ($traducao == 'Português') {
-				the_field('item_3', 'option'); 
-			} 
-			if ($traducao == 'Inglês') {
-				the_field('item_3_en', 'option');
-			}
-			if ($traducao == 'Espanhol') {
-				the_field('item_3_es', 'option');
-			}
-			?>
-
+			<?php the_field('s6_titulo'); ?>
 		</p>
+		<p class="servicos-descricao OS-30-7-4"><?php the_field('s6_descricao');?></p>
 		<div class="grid-3">
 			<?php $traducao = get_field('traducao', get_the_ID()); ?>
 			<?php 
@@ -36,7 +26,9 @@
 				</div>
 				<?php 
 				$counter = $counter + 1;
-			endwhile;?>
+			endwhile;
+			wp_reset_query();
+			?>
 		</div>
 	</div>
 </div>

@@ -1,4 +1,4 @@
-<div class="carousel" id="<?php the_field('item_1', 'option'); ?>">
+<div class="carousel" id="<?php the_field('item_1', 7); ?>">
 	<button class="carousel-button carousel-button-left" ><</button>
 	<div class="carousel-container">
 		<?php $traducao = get_field('traducao', get_the_ID()); ?>

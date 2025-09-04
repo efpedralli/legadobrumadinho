@@ -3,12 +3,13 @@
 <div class="section banner-blog"></div>
 <div class="section intro-blog">
 	<div class="content intro-blog-content">
-		<h1 class="tt-index OS-60-7-3">BLOG</h1>
+		<h1 class="tt-index OS-60-7-3">Blog</h1>
 		<div class="">
-			<p class="OS-25-1-4 excpt-index"><?php echo get_field('subtitulo', get_the_ID());?>
-			Hoje um acidente de trabalho pode ser evitado: amanhã pode ser tarde</p>
-
-
+			<p class="OS-25-1-4 excpt-index">
+			<?php 
+			echo get_the_ID();
+			echo get_field('subtitulo', get_the_ID());?>
+			</p>
 		</div>
 	</div>
 </div>

@@ -1,145 +1,73 @@
+<?php 
+
+$traducao = get_field('traducao', get_the_ID());
+
+if ($traducao == 'Português') {
+	$home_id = 7;
+} elseif ($traducao == 'Inglês') {
+	$home_id = 231;
+} else if ($traducao == 'Espanhol') {
+	$home_id = 253;
+}
+
+?>
+
 <div class="section menu" id="menu">
 	<div class="content menu-content">
 		<div class="menu-ul">
 			<div>
-				
 				<ul id="menu-list">
 					<li>
 						<a href="<?php 
 						global $post;
-
 						if(is_home() || is_single() || ($post->ID == 627)) {echo get_site_url();}?>#<?php the_field('item_2', 'option'); ?>" >
 						<img class="logo-menu" src="<?php the_field('logo_menu', 'option') ?>" alt="">
 					</a>
 				</li>
-				<?php 
-				$traducao = get_field('traducao', get_the_ID());
-				if ($traducao == 'Português') { ?>	
-					<li>
-						<a class="item-menu L-20-0-7" href="<?php 
-						if(is_home()  || ($post->ID == 72) ||  is_single() || ($post->ID == 627)) {echo get_site_url();}?>#<?php the_field('item_1', 'option'); ?>">
-						<?php the_field('item_1', 'option'); ?>
-
+				<li>
+					<a class="item-menu L-20-0-7" href="<?php 
+						if(is_home()  || ($post->ID == 72) ||  is_single() || ($post->ID == 627)) {echo get_site_url();}?>#<?php the_field('item_1', $home_id); ?>">
+						<?php the_field('item_1', $home_id); ?>
 					</a>
 				</li>
 				<li>
 					<a class="item-menu L-20-0-7" href="/quem-somos">
-								
-								<?php the_field('item_2', 'option'); ?> 
+								<?php the_field('item_2', $home_id); ?> 
 
 							</a>
 						</li>
 						<li>
 							<a class="item-menu L-20-0-7" href="<?php 
-							if(is_home() || ($post->ID == 72) || is_single() || ($post->ID == 627)) {echo get_site_url();}?>#<?php the_field('item_4', 'option'); ?>" >
-							<?php the_field('item_4', 'option'); ?>							
+							if(is_home() || ($post->ID == 72) || is_single() || ($post->ID == 627)) {echo get_site_url();}?>#<?php the_field('item_3', $home_id); ?>" >
+							<?php the_field('item_3', $home_id); ?>							
 						</a>
 					</li>
 					<li>
 						<a class="item-menu L-20-0-7" href="<?php 
-						if(is_home() || ($post->ID == 72) || is_single()) {echo get_site_url();}?>#<?php the_field('item_5', 'option'); ?>" >
-							<?php the_field('item_5', 'option'); ?>
+						if(is_home() || ($post->ID == 72) || is_single()) {echo get_site_url();}?>#<?php the_field('item_4', $home_id); ?>" >
+							<?php the_field('item_4', $home_id); ?>
 
 						</a>
 					</li>
 					<li>
 						<a class="item-menu L-20-0-7" href="<?php 
-						if(is_home() || ($post->ID == 72) || is_single() || ($post->ID == 627)) {echo get_site_url();}?>#<?php the_field('item_3', 'option'); ?>" >
-						<?php the_field('item_3', 'option'); ?>
-
+						if(is_home() || ($post->ID == 72) || is_single() || ($post->ID == 627)) {echo get_site_url();}?>#<?php the_field('item_5', $home_id); ?>" >
+						<?php the_field('item_5', $home_id); ?>
 					</a>
 				</li>
 				<li>
 					<a class="item-menu L-20-0-7" href="<?php echo get_site_url();?>/blog" >
-						<?php the_field('item_6', 'option'); ?>
+						<?php the_field('item_6', $home_id); ?>
 
 					</a>
 				</li>
 				<li>
 					<a class="item-menu L-20-0-7" href="<?php 
-					if(is_home() || ($post->ID == 72) || is_single() || ($post->ID == 627)) {echo get_site_url();}?>#<?php the_field('item_7', 'option'); ?>" >
-					<?php the_field('item_7', 'option'); ?>
-				</a>
-			</li>
-		<?php }  if ($traducao == 'Inglês') {?>
-			<li>
-				<a class="item-menu L-20-0-7" href="<?php if(is_home()  || ($post->ID == 562) ||  is_single()) {echo get_site_url();}?>#<?php the_field('item_1', 'option'); ?>">
-					<?php the_field('item_1_en', 'option'); ?>
-				</a>
-			</li>
-			<li>
-				<a class="item-menu L-20-0-7" href="/en/who-we-are" >
-					<?php the_field('item_2_en', 'option'); ?>
-
-				</a>
-			</li>
-			<li>
-				<a class="item-menu L-20-0-7" href="<?php if(is_home()  || ($post->ID == 562) ||  is_single()) {echo get_site_url();}?>#<?php the_field('item_3', 'option'); ?>" >
-					<?php the_field('item_3_en', 'option'); ?>							
-				</a>
-			</li>
-			<li>
-				<a class="item-menu L-20-0-7" href="<?php if(is_home()  || ($post->ID == 562) ||  is_single()) {echo get_site_url();}?>#<?php the_field('item_4', 'option'); ?>" >
-					<?php the_field('item_4_en', 'option'); ?>
-
-				</a>
-			</li>
-			<li>
-				<a class="item-menu L-20-0-7" href="<?php if(is_home()  || ($post->ID == 562) ||  is_single()) {echo get_site_url();}?>#<?php the_field('item_5', 'option'); ?>" >
-					<?php the_field('item_5_en', 'option'); ?>
-
-				</a>
-			</li>
-			<li>
-				<a class="item-menu L-20-0-7" href="<?php echo get_site_url();?>/blog-en" >
-					<?php the_field('item_6_en', 'option'); ?>
-				</a>
-			</li>
-			<li>
-				<a class="item-menu L-20-0-7" href="<?php if(is_home()  || ($post->ID == 562) ||  is_single()) {echo get_site_url();}?>#<?php the_field('item_7', 'option'); ?>" >
-					<?php the_field('item_7_en', 'option'); ?>
-				</a>
-			</li>
-		<?php } if ($traducao == 'Espanhol') {?>
-			<li>
-				<a class="item-menu L-20-0-7" href="<?php if(is_home()  || ($post->ID == 564) ||  is_single()) {echo get_site_url();}?>#<?php the_field('item_1', 'option'); ?>">
-					<?php the_field('item_1_es', 'option'); ?>
-				</a>
-			</li>
-			<li>
-				<a class="item-menu L-20-0-7" href="/es/quienes-somos" >
-					<?php the_field('item_2_es', 'option'); ?>
-
-				</a>
-			</li>
-			<li>
-				<a class="item-menu L-20-0-7" href="<?php if(is_home()  || ($post->ID == 564) || is_single()) {echo get_site_url();}?>#<?php the_field('item_3', 'option'); ?>" >
-					<?php the_field('item_3_es', 'option'); ?>							
-				</a>
-			</li>
-			<li>
-				<a class="item-menu L-20-0-7" href="<?php if(is_home() || ($post->ID == 564) || is_single()) {echo get_site_url();}?>#<?php the_field('item_4', 'option'); ?>" >
-					<?php the_field('item_4_es', 'option'); ?>
-
-				</a>
-			</li>
-			<li>
-				<a class="item-menu L-20-0-7" href="<?php if(is_home() || ($post->ID == 564) || is_single()) {echo get_site_url();}?>#<?php the_field('item_5', 'option'); ?>" >
-					<?php the_field('item_5_es', 'option'); ?>
-
-				</a>
-			</li>
-			<li>
-				<a class="item-menu L-20-0-7" href="<?php echo get_site_url();?>/blog-es" >
-					<?php the_field('item_6_es', 'option'); ?>
-				</a>
-			</li>
-			<li>
-				<a class="item-menu L-20-0-7" href="<?php if(is_home() || ($post->ID == 564) || is_single()) {echo get_site_url();}?>#<?php the_field('item_7', 'option'); ?>" >
-					<?php the_field('item_7_es', 'option'); ?>
-				</a>
-			</li>
-		<?php } ?>
+					if(is_home() || ($post->ID == 72) || is_single() || ($post->ID == 627)) {echo get_site_url();}?>#<?php the_field('item_7', $home_id); ?>" >
+					<?php the_field('item_7', $home_id); ?>
+					</a>
+				</li>
+		
 		<div class="menu-redes">
 			<?php if (get_field('facebook', 'option')): ?>
 				<li>

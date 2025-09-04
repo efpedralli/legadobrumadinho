@@ -1,17 +1,9 @@
 <div class="section portfolio-galeria" id="portf-gal">
-	<div class="content portfolio-galeria-content" id="<?php the_field('item_4', 'option'); ?>">
-		<p class="tt-portfolio OS-60-7-4">
-			<?php $traducao = get_field('traducao', get_the_ID());
-			if ($traducao == 'Português') {
-				the_field('item_4', 'option'); 
-			} if ($traducao == 'Inglês') {
-				the_field('item_4_en', 'option');
-			} if ($traducao == 'Espanhol') {
-				the_field('item_4_es', 'option');
-			}
-			?>
-
+	<div class="content portfolio-galeria-content" id="<?php the_field('item_3', 7); ?>">
+		<p class="OS-60-7-3 tt-videos">
+			<?php the_field('s4_titulo');?></p>
 		</p>
+		<p class="OS-30-7-4" style="text-align: center"><?php the_field('s4_descricao');?></p>
 		<div class="">
 			<div class="prtfl-scroll">
 				<div class="portfolio-nav">
@@ -150,7 +142,7 @@
 		aspect-ratio: 4/3;
 	}
 	.portfolio-galeria{
-		z-index: 999;
+		z-index: 8;
 
 	}
 	.portfolio{

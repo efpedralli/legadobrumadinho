@@ -1,20 +1,40 @@
 <?php wp_footer(); ?>
 <div class="section footer" >
 	<div class="content footer-content">
-		<p class="OS-30-1-7 tt-comite-footer">COMITÊ GESTOR:</p>
+		<p class="OS-30-1-7 tt-comite-footer"><?php the_field('s8_titulo') ;?></p>
 		<div class="grid-footer-logos-1">
-			<div>
-				<img class="logo-1" src="/onejutu/imagens/AvabrumLogo.png" alt="">
-			</div>
-			<div>
-				<img class="logo-2" src="/onejutu/imagens/DPULogo.png" alt="">
-			</div>
-			<div>
-				<img class="logo-3" src="/onejutu/imagens/MPTLogo.png" alt="">
-			</div>
-			<div>
-				<img class="logo-4" src="/onejutu/imagens/TRTLogo.png" alt="">
-			</div>
+			<?php if (have_rows('logos')): $i = 0; ?>
+				<?php while (have_rows('logos')): the_row(); $i++; ?>
+					<?php
+					$img = get_sub_field('logos');
+					$url = '';
+					$alt = 'Logo';
+					if (is_array($img)) {
+						$url = isset($img['url']) ? $img['url'] : '';
+						$alt = !empty($img['alt']) ? $img['alt'] : (!empty($img['title']) ? $img['title'] : $alt);
+					} elseif (is_numeric($img)) {
+						$src = wp_get_attachment_image_src((int)$img, 'full');
+						$url = $src ? $src[0] : '';
+						$metaAlt = get_post_meta((int)$img, '_wp_attachment_image_alt', true);
+						if (!empty($metaAlt)) {
+							$alt = $metaAlt;
+						} else {
+							$title = get_the_title((int)$img);
+							if (!empty($title)) $alt = $title;
+						}
+					} elseif (is_string($img)) {
+						$url = $img;
+					}
+					?>
+					<?php if (!empty($url)): ?>
+						<div>
+							<img class="logo-<?php echo esc_attr($i); ?>" src="<?php echo esc_url($url); ?>" alt="<?php echo esc_attr($alt); ?>">
+						</div>
+					<?php endif; ?>
+				<?php endwhile; ?>
+			<?php else: ?>
+				<?php // No logos configured in ACF. Optionally keep a fallback here. ?>
+			<?php endif; ?>
 		</div>
 	</div>
 	<!--<div class="content footer-content">
@@ -39,7 +59,7 @@
 			</div>
 		</div>
 	</div>-->
-	<p class="OS-25-1-4 txt-footer">Projeto - 2023/2024 - Ano 2 - realizado com recursos destinados pelo Comitê Gestor do Dano Moral Coletivo pago a título de indenização social pelo rompimento da Barragem em Brumadinho em 25/01/2019, que ceifou 272 vidas.</p>
+	<p class="OS-25-1-4 txt-footer"><?php the_field('s8_texto');?></p>
 </div>
 <div class="section tag-footer">
 	<div class="content tag-footer-content">

@@ -1,4 +1,4 @@
-<div class="section depoimentos" id="<?php the_field('item_5', 'option'); ?>" ontouchstart="startofs()" ontouchmove="moveofs()">
+<div class="section depoimentos" id="<?php the_field('item_5', 7); ?>" ontouchstart="startofs()" ontouchmove="moveofs()">
   <div class="content depoimentos-content">
     <p class="tt-depoimentos OS-60-7-3">
       
@@ -11,7 +11,7 @@
       //  the_field('item_5_es', 'option');
      // }
       ?>
-      <img class="logo-amanha" src="/onejutu/imagens/logo-amanha.png" alt="">  
+      <img class="logo-amanha" src="<?php echo the_field('s5_imagem');?>" alt="">  
       </p>
 
     <div class="container">
@@ -36,7 +36,10 @@
               <?php 
               $counter = $counter + 1;
             endwhile;
-          endif; ?>     
+          endif; 
+          wp_reset_query();
+          
+          ?>     
         </div>
         <div class="nav-wrap">
           <div  class="nav nav-left hover-opacity" id="car-left">
